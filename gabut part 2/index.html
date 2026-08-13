@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Something For You 💗</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:Georgia,"Times New Roman",serif;
+    background:#f8edf1;
+    color:#563b43;
+}
+
+button{
+    font-family:inherit;
+}
+
+#app{
+    width:100%;
+    height:100%;
+    position:relative;
+    overflow:hidden;
+}
+
+/* =================================
+   ROOM SYSTEM
+================================= */
+
+.room{
+    position:absolute;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    padding:25px;
+}
+
+.room.active{
+    display:flex;
+    animation:roomIn 1s ease;
+}
+
+@keyframes roomIn{
+    0%{
+        opacity:0;
+        transform:scale(1.08);
+    }
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* =================================
+   PROGRESS
+================================= */
+
+.progress{
+    position:fixed;
+    top:14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90%;
+    max-width:420px;
+    display:flex;
+    gap:5px;
+    z-index:999;
+}
+
+.progress span{
+    height:4px;
+    flex:1;
+    border-radius:10px;
+    background:#ffffff80;
+    transition:.5s;
+}
+
+.progress span.done{
+    background:#8d5668;
+}
+
+/* =================================
+   COMMON BUTTON
+================================= */
+
+.next{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    border:none;
+    padding:13px 28px;
+    border-radius:30px;
+    background:#8d5668;
+    color:white;
+    font-size:15px;
+    box-shadow:0 8px 25px #71445244;
+    cursor:pointer;
+    z-index:100;
+    transition:.3s;
+}
+
+.next:hover{
+    transform:translateX(-50%) translateY(-3px);
+}
+
+.next:active{
+    transform:translateX(-50%) scale(.94);
+}
+
+.hide{
+    opacity:0;
+    pointer-events:none;
+}
+
+/* =================================
+   ROOM 1
+================================= */
+
+#room1{
+    background:
+        radial-gradient(circle at 20% 20%,#ffe0e8,transparent 35%),
+        radial-gradient(circle at 80% 80%,#e7d8f5,transparent 35%),
+        #f8edf1;
+}
+
+.opening{
+    position:relative;
+    z-index:10;
+    text-align:center;
+}
+
+.opening h1{
+    margin-top:30px;
+    font-size:30px;
+}
+
+.opening p{
+    margin-top:8px;
+    opacity:.65;
+}
+
+.envelope{
+    width:300px;
+    height:195px;
+    position:relative;
+    margin:auto;
+    cursor:pointer;
+    perspective:800px;
+}
+
+.env-body{
+    position:absolute;
+    inset:0;
+    background:#fffaf4;
+    border-radius:5px;
+    box-shadow:0 20px 50px #5c374533;
+    z-index:2;
+}
+
+.env-left{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0;
+    height:0;
+    border-left:150px solid #f0ded5;
+    border-top:97px solid transparent;
+    border-bottom:98px solid transparent;
+    z-index:5;
+}
+
+.env-right{
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:0;
+    height:0;
+    border-right:150px solid #f0ded5;
+    border-top:97px solid transparent;
+    border-bottom:98px solid transparent;
+    z-index:5;
+}
+
+.env-bottom{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-bottom:100px solid #ead5ce;
+    z-index:6;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-top:110px solid #f7e9df;
+    transform-origin:top;
+    transition:1s;
+    z-index:10;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+    z-index:1;
+}
+
+.letterInside{
+    position:absolute;
+    left:25px;
+    width:250px;
+    height:155px;
+    top:25px;
+    background:#fffdf7;
+    border-radius:4px;
+    z-index:3;
+    padding:20px;
+    transition:1.1s;
+    box-shadow:0 5px 20px #65424a22;
+}
+
+.envelope.open .letterInside{
+    transform:translateY(-115px);
+}
+
+.letterInside span{
+    font-size:35px;
+}
+
+.openText{
+    margin-top:15px;
+    font-size:14px;
+    opacity:.65;
+}
+
+/* =================================
+   ROOM 2
+================================= */
+
+#room2{
+    background:
+        linear-gradient(#fff0f5aa,#fff0f5aa),
+        radial-gradient(circle at center,#ffe4ec,#ead8f0);
+}
+
+.flowerWorld{
+    position:absolute;
+    inset:0;
+}
+
+.petal{
+    position:absolute;
+    top:-50px;
+    font-size:25px;
+    animation:petalFall linear infinite;
+}
+
+@keyframes petalFall{
+    0%{
+        transform:translateY(-60px) rotate(0);
+    }
+    100%{
+        transform:translateY(110vh) rotate(500deg);
+    }
+}
+
+.garden{
+    position:relative;
+    z-index:10;
+    text-align:center;
+    width:min(370px,100%);
+}
+
+.flowerMain{
+    font-size:100px;
+    animation:sway 3s infinite ease-in-out;
+}
+
+@keyframes sway{
+    0%,100%{
+        transform:rotate(-5deg);
+    }
+    50%{
+        transform:rotate(5deg);
+    }
+}
+
+.garden h1{
+    font-size:30px;
+    margin:15px;
+}
+
+.gardenText{
+    line-height:1.8;
+    min-height:80px;
+}
+
+/* =================================
+   ROOM 3
+================================= */
+
+#room3{
+    background:#eadfe2;
+}
+
+.memoryWall{
+    width:min(400px,100%);
+    height:75vh;
+    position:relative;
+    z-index:10;
+}
+
+.memoryWall h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.polaroid{
+    position:absolute;
+    width:170px;
+    background:#fff;
+    padding:10px 10px 35px;
+    box-shadow:0 12px 30px #4c303622;
+    transition:.5s;
+    overflow:hidden;
+}
+
+.polaroid:hover{
+    transform:scale(1.05) rotate(0deg);
+}
+
+.polaroid .fakePhoto{
+    width:100%;
+    height:145px;
+    overflow:hidden;
+    background:linear-gradient(135deg,#f5c8d5,#d8c5e8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.polaroid .fakePhoto img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.p1{
+    left:5px;
+    top:55px;
+    transform:rotate(-8deg);
+}
+
+.p2{
+    right:5px;
+    top:135px;
+    transform:rotate(8deg);
+}
+
+.p3{
+    left:75px;
+    bottom:25px;
+    transform:rotate(-3deg);
+}
+
+.polaroid small{
+    position:absolute;
+    bottom:10px;
+    left:0;
+    width:100%;
+    text-align:center;
+}
+
+.secret{
+    position:absolute;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#8d5668;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:20;
+    cursor:pointer;
+    animation:secretPulse 1.8s infinite;
+}
+
+.s1{
+    top:30%;
+    left:35%;
+}
+
+.s2{
+    top:48%;
+    right:30%;
+}
+
+.s3{
+    bottom:15%;
+    left:45%;
+}
+
+@keyframes secretPulse{
+    50%{
+        transform:scale(1.25);
+        box-shadow:0 0 0 10px #8d566833;
+    }
+}
+
+.memoryMessage{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-5px;
+    width:90%;
+    background:#fffdf9ee;
+    padding:13px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px #4c303622;
+}
+
+/* =================================
+   ROOM 4
+================================= */
+
+#room4{
+    background:
+        radial-gradient(circle at top left,#ffe1ea,transparent 35%),
+        radial-gradient(circle at bottom right,#ded2ef,transparent 40%),
+        #f8edf1;
+}
+
+.reasonBox{
+    width:min(390px,100%);
+    position:relative;
+    z-index:10;
+}
+
+.reasonBox h2{
+    text-align:center;
+    font-size:29px;
+    margin-bottom:20px;
+}
+
+.reasonCard{
+    background:#fffdf9dd;
+    border-radius:18px;
+    margin:12px 0;
+    padding:17px;
+    box-shadow:0 8px 25px #69434c22;
+    cursor:pointer;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.reasonCard:hover{
+    transform:translateX(5px);
+}
+
+.reasonTop{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.reasonAnswer{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    line-height:1.7;
+    transition:.6s;
+}
+
+.reasonCard.open .reasonAnswer{
+    max-height:150px;
+    opacity:1;
+    margin-top:12px;
+}
+
+.plus{
+    font-size:25px;
+    transition:.4s;
+}
+
+.reasonCard.open .plus{
+    transform:rotate(45deg);
+}
+
+/* =================================
+   ROOM 5
+================================= */
+
+#room5{
+    background:
+        linear-gradient(#d9c8b766,#d9c8b766),
+        #efe3d1;
+}
+
+.paper{
+    width:min(390px,100%);
+    max-height:72vh;
+    overflow:hidden;
+    position:relative;
+    z-index:10;
+    background:#fffaf0;
+    padding:30px 25px;
+    border-radius:4px;
+    box-shadow:0 20px 50px #563b432d;
+    transform:rotate(-1deg);
+}
+
+.paper:before{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border:1px solid #d7b9a8;
+    pointer-events:none;
+}
+
+.paper h2{
+    text-align:center;
+    margin-bottom:22px;
+}
+
+.typedText{
+    min-height:310px;
+    line-height:1.9;
+    text-align:left;
+    font-size:15px;
+}
+
+.cursor{
+    display:inline-block;
+    width:2px;
+    height:16px;
+    background:#563b43;
+    animation:blink .7s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+/* =================================
+   ROOM 6
+================================= */
+
+#room6{
+    background:
+        radial-gradient(circle at 50% 20%,#fff3c9,#0e1227 45%);
+    color:white;
+}
+
+.stars{
+    position:absolute;
+    inset:0;
+}
+
+.star{
+    position:absolute;
+    color:white;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:.2;
+        transform:scale(.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.2);
+    }
+}
+
+.moon{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:#fff5c9;
+    box-shadow:0 0 50px #fff3ae;
+    position:relative;
+    z-index:5;
+    margin:auto;
+}
+
+.moon:after{
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    background:#0e1227;
+    border-radius:50%;
+    left:28px;
+    top:-12px;
+}
+
+.wishBox{
+    position:relative;
+    z-index:10;
+    text-align:center;
+    width:min(370px,100%);
+}
+
+.wishBox h2{
+    margin:25px 0 15px;
+    font-size:30px;
+}
+
+.wishLine{
+    opacity:0;
+    transform:translateY(15px);
+    transition:1s;
+    line-height:1.8;
+    margin:8px;
+}
+
+.wishLine.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =================================
+   ROOM 7
+================================= */
+
+#room7{
+    background:
+        radial-gradient(circle at center,#ffe8ee,#e7d8ef);
+}
+
+.finalHearts{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+
+.fallHeart{
+    position:absolute;
+    top:-50px;
+    animation:heartFall linear infinite;
+}
+
+@keyframes heartFall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+.finalContent{
+    position:relative;
+    z-index:10;
+    text-align:center;
+}
+
+.bigFinalHeart{
+    font-size:105px;
+    animation:heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+.finalContent h1{
+    font-size:40px;
+    margin:15px 0;
+}
+
+.finalContent p{
+    line-height:1.8;
+}
+
+.restart{
+    margin-top:25px;
+    padding:13px 27px;
+    border:0;
+    border-radius:30px;
+    background:#8d5668;
+    color:white;
+    cursor:pointer;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media(max-width:500px){
+
+    .envelope{
+        width:280px;
+    }
+
+    .env-left{
+        border-left-width:140px;
+    }
+
+    .env-right{
+        border-right-width:140px;
+    }
+
+    .env-bottom{
+        border-left-width:140px;
+        border-right-width:140px;
+    }
+
+    .flap{
+        border-left-width:140px;
+        border-right-width:140px;
+    }
+
+    .letterInside{
+        width:230px;
+        left:25px;
+    }
+
+    .opening h1{
+        font-size:27px;
+    }
+
+    .polaroid{
+        width:155px;
+    }
+
+    .polaroid .fakePhoto{
+        height:130px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div id="app">
+
+<!-- =================================
+     PROGRESS
+================================= -->
+
+<div class="progress">
+    <span class="done"></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+
+<!-- =================================
+     ROOM 1
+================================= -->
+
+<section class="room active" id="room1">
+
+    <div class="opening">
+
+        <div class="envelope" id="envelope">
+
+            <div class="env-body"></div>
+
+            <div class="letterInside">
+                <span>💌</span>
+                <p>Untuk kak Ninaaa......</p>
+            </div>
+
+            <div class="env-left"></div>
+            <div class="env-right"></div>
+            <div class="env-bottom"></div>
+            <div class="flap"></div>
+
+        </div>
+
+        <h1>Ada sesuatu buat kamu</h1>
+        <p><b>Klik amplopnya terlebih dahulu 💗</b></p>
+
+    </div>
+
+    <button class="next" onclick="nextRoom()">
+        Mulai perjalanan →
+    </button>
+
+</section>
+
+
+<!-- =================================
+     ROOM 2
+================================= -->
+
+<section class="room" id="room2">
+
+    <div class="flowerWorld">
+
+        <span class="petal" style="left:3%;animation-duration:7s">🌸</span>
+        <span class="petal" style="left:12%;animation-duration:9s">🌷</span>
+        <span class="petal" style="left:23%;animation-duration:6s">🌸</span>
+        <span class="petal" style="left:34%;animation-duration:8s">🌺</span>
+        <span class="petal" style="left:47%;animation-duration:10s">🌷</span>
+        <span class="petal" style="left:60%;animation-duration:7s">🌸</span>
+        <span class="petal" style="left:73%;animation-duration:9s">🌺</span>
+        <span class="petal" style="left:86%;animation-duration:6s">🌷</span>
+        <span class="petal" style="left:95%;animation-duration:8s">🌸</span>
+
+    </div>
+
+    <div class="garden">
+
+        <div class="flowerMain">🌷</div>
+
+        <h1>Welcome to my little garden</h1>
+
+        <div class="gardenText" id="gardenText">
+            Ada sesuatu yang ingin aku sampaikan...
+        </div>
+
+    </div>
+
+    <button class="next" onclick="nextRoom()">
+        Masuk lebih jauh →
+    </button>
+
+</section>
+
+
+<!-- =================================
+     ROOM 3
+================================= -->
+
+<section class="room" id="room3">
+
+    <div class="memoryWall">
+
+        <h2>Angel's Picture 📸</h2>
+
+        <div class="polaroid p1">
+            <div class="fakePhoto">
+                <img src="foto 1.png" alt="Foto 1">
+            </div>
+            <small>cantikk</small>
+        </div>
+
+        <div class="polaroid p2">
+            <div class="fakePhoto">
+                <img src="foto 2.png" alt="Foto 2">
+            </div>
+            <small>gemezz</small>
+        </div>
+
+        <div class="polaroid p3">
+            <div class="fakePhoto">
+                <img src="foto 3.png" alt="Foto 3">
+            </div>
+            <small>lucuu</small>
+        </div>
+
+        <div class="secret s1" onclick="secretMessage(1)">💗</div>
+        <div class="secret s2" onclick="secretMessage(2)">💗</div>
+        <div class="secret s3" onclick="secretMessage(3)">💗</div>
+
+        <div class="memoryMessage" id="memoryMessage">
+            klik tanda lope maka akan keluar kata
+        </div>
+
+    </div>
+
+    <button class="next" onclick="nextRoom()">
+        Lanjut →
+    </button>
+
+</section>
+
+
+<!-- =================================
+     ROOM 4
+================================= -->
+
+<section class="room" id="room4">
+
+    <div class="reasonBox">
+
+        <h2>Kenapa kamu? 💗</h2>
+
+        <div class="reasonCard" onclick="toggleReason(this)">
+
+            <div class="reasonTop">
+                <b>🌸 Senyummu</b>
+                <span class="plus">+</span>
+            </div>
+
+            <div class="reasonAnswer">
+                Ada sesuatu dari senyummu yang bikin
+                suasana terasa lebih indah.
+            </div>
+
+        </div>
+
+
+        <div class="reasonCard" onclick="toggleReason(this)">
+
+            <div class="reasonTop">
+                <b>🌷 Cara bicaramu</b>
+                <span class="plus">+</span>
+            </div>
+
+            <div class="reasonAnswer">
+                Bahkan obrolan sederhana bisa menjadi
+                sesuatu yang menyenangkan.
+            </div>
+
+        </div>
+
+
+        <div class="reasonCard" onclick="toggleReason(this)">
+
+            <div class="reasonTop">
+                <b>✨ Kepribadianmu</b>
+                <span class="plus">+</span>
+            </div>
+
+            <div class="reasonAnswer">
+                Kamu punya caramu sendiri untuk membuat
+                orang di sekitarmu merasa nyaman.
+            </div>
+
+        </div>
+
+
+        <div class="reasonCard" onclick="toggleReason(this)">
+
+            <div class="reasonTop">
+                <b>💗 Karena kamu adalah kamu</b>
+                <span class="plus">+</span>
+            </div>
+
+            <div class="reasonAnswer">
+                Mungkin alasan terbaik memang sesederhana
+                itu.
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="next" onclick="nextRoom()">
+        Ada surat untukmu →
+    </button>
+
+</section>
+
+
+<!-- =================================
+     ROOM 5
+================================= -->
+
+<section class="room" id="room5">
+
+    <div class="paper">
+
+        <h2>Dear You 💌</h2>
+
+        <div class="typedText" id="typedText"></div>
+
+    </div>
+
+    <button class="next" onclick="nextRoom()">
+        Lanjut →
+    </button>
+
+</section>
+
+
+<!-- =================================
+     ROOM 6
+================================= -->
+
+<section class="room" id="room6">
+
+    <div class="stars">
+
+        <span class="star" style="top:10%;left:10%">✦</span>
+        <span class="star" style="top:18%;left:25%">✧</span>
+        <span class="star" style="top:12%;left:70%">✦</span>
+        <span class="star" style="top:30%;left:85%">✧</span>
+        <span class="star" style="top:45%;left:12%">✦</span>
+        <span class="star" style="top:60%;left:80%">✧</span>
+        <span class="star" style="top:75%;left:25%">✦</span>
+        <span class="star" style="top:82%;left:65%">✧</span>
+        <span class="star" style="top:35%;left:52%">✦</span>
+
+    </div>
+
+    <div class="wishBox">
+
+        <div class="moon"></div>
+
+        <h2>One Little Wish 🌙</h2>
+
+        <p class="wishLine">
+            Semoga kamu selalu punya alasan untuk tersenyum.
+        </p>
+
+        <p class="wishLine">
+            Semoga langkahmu selalu dipertemukan
+            dengan hal-hal baik.
+        </p>
+
+        <p class="wishLine">
+            Dan semoga kamu nggak pernah lupa
+            kalau kamu berharga.
+        </p>
+
+    </div>
+
+    <button class="next" onclick="nextRoom()">
+        Satu ruangan lagi →
+    </button>
+
+</section>
+
+
+<!-- =================================
+     ROOM 7
+================================= -->
+
+<section class="room" id="room7">
+
+    <div class="finalHearts" id="finalHearts"></div>
+
+    <div class="finalContent">
+
+        <div class="bigFinalHeart">
+            💗
+        </div>
+
+        <h1>Thank You</h1>
+
+        <p>
+            Kamu sudah sampai di akhir.
+            <br><br>
+            Mungkin ini cuma sebuah website kecil,
+            <br>
+            tapi setiap bagian di dalamnya
+            dibuat dengan tulus.
+        </p>
+
+        <br>
+
+        <p>
+            Jangan lupa tersenyum hari ini, ai gamau liat kakak sedih,apalagi sedihnya karna ai
+        </p>
+
+        <button class="restart" onclick="restart()">
+            ↻ Mulai lagi
+        </button>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =================================
+   GLOBAL
+================================= */
+
+let currentRoom = 1;
+
+const rooms =
+    document.querySelectorAll(".room");
+
+const bars =
+    document.querySelectorAll(".progress span");
+
+
+/* =================================
+   CHANGE ROOM
+================================= */
+
+function showRoom(number){
+
+    rooms.forEach(room=>{
+        room.classList.remove("active");
+    });
+
+    document
+        .getElementById("room"+number)
+        .classList.add("active");
+
+    bars.forEach((bar,index)=>{
+        bar.classList.toggle(
+            "done",
+            index < number
+        );
+    });
+
+    currentRoom = number;
+
+    if(number === 2){
+        startGarden();
+    }
+
+    if(number === 5){
+        startTyping();
+    }
+
+    if(number === 6){
+        startWishes();
+    }
+
+    if(number === 7){
+        createFinalHearts();
+    }
+}
+
+
+function nextRoom(){
+
+    if(currentRoom < 7){
+        showRoom(currentRoom + 1);
+    }
+
+}
+
+
+function restart(){
+
+    showRoom(1);
+
+    document
+        .getElementById("envelope")
+        .classList.remove("open");
+
+}
+
+
+/* =================================
+   ROOM 1
+================================= */
+
+document
+    .getElementById("envelope")
+    .addEventListener("click",function(){
+
+        this.classList.toggle("open");
+
+    });
+
+
+/* =================================
+   ROOM 2 TYPING
+================================= */
+
+let gardenStarted = false;
+
+function startGarden(){
+
+    if(gardenStarted) return;
+
+    gardenStarted = true;
+
+    const text =
+    "Mungkin kamu nggak sadar, tapi keberadaanmu bisa membuat hari seseorang menjadi sedikit lebih indah.";
+
+    const element =
+        document.getElementById("gardenText");
+
+    element.innerHTML = "";
+
+    let i = 0;
+
+    const timer = setInterval(()=>{
+
+        element.innerHTML += text[i];
+
+        i++;
+
+        if(i >= text.length){
+            clearInterval(timer);
+        }
+
+    },45);
+
+}
+
+
+/* =================================
+   ROOM 3 SECRET
+================================= */
+
+let found = 0;
+
+function secretMessage(number){
+
+    found++;
+
+    const messages = {
+
+        1:"Kadang hal kecil justru yang paling berkesan. 🌸",
+
+        2:"Kalau kamu tersenyum sekarang, berarti misi ini berhasil. 💗",
+
+        3:"Satu rahasia lagi: kamu punya tempat spesial di cerita ini. 🌷"
+
+    };
+
+    document
+        .getElementById("memoryMessage")
+        .innerText = messages[number];
+
+}
+
+
+/* =================================
+   ROOM 4 CARDS
+================================= */
+
+function toggleReason(card){
+
+    card.classList.toggle("open");
+
+}
+
+
+/* =================================
+   ROOM 5 TYPEWRITER
+================================= */
+
+let typingStarted = false;
+
+function startTyping(){
+
+    if(typingStarted) return;
+
+    typingStarted = true;
+
+    const text =
+
+`Hai kamu...
+
+Aku sebenarnya nggak tahu harus memulai dari mana.
+
+Jadi daripada mencoba menjelaskan semuanya dengan kata-kata yang terlalu panjang, aku memilih membuat tempat kecil ini.
+
+Mungkin sederhana.
+
+Tapi aku ingin kamu tahu bahwa ada seseorang yang berharap kamu selalu baik-baik saja.
+
+Kalau hari ini terasa berat, istirahatlah.
+
+Kalau kamu sedang sedih, nggak apa-apa.
+
+Dan kalau kamu sedang bahagia...
+
+semoga kebahagiaan itu bertahan lebih lama.
+
+Terima kasih sudah menjadi bagian dari cerita kecil ini.
+
+— seseorang yang ingin melihatmu tersenyum`;
+
+    const element =
+        document.getElementById("typedText");
+
+    let i = 0;
+
+    function type(){
+
+        if(i < text.length){
+
+            element.innerHTML =
+                text.substring(0,i+1)
+                .replace(/\n/g,"<br>");
+
+            i++;
+
+            setTimeout(type,35);
+
+        }
+
+    }
+
+    type();
+
+}
+
+
+/* =================================
+   ROOM 6 WISHES
+================================= */
+
+let wishesStarted = false;
+
+function startWishes(){
+
+    if(wishesStarted) return;
+
+    wishesStarted = true;
+
+    const lines =
+        document.querySelectorAll(".wishLine");
+
+    lines.forEach((line,index)=>{
+
+        setTimeout(()=>{
+
+            line.classList.add("show");
+
+        },800 + index * 1500);
+
+    });
+
+}
+
+
+/* =================================
+   ROOM 7 HEARTS
+================================= */
+
+let heartsCreated = false;
+
+function createFinalHearts(){
+
+    if(heartsCreated) return;
+
+    heartsCreated = true;
+
+    const container =
+        document.getElementById("finalHearts");
+
+    const hearts =
+        ["💗","💕","💖","🌸","♡"];
+
+    for(let i=0;i<25;i++){
+
+        const heart =
+            document.createElement("span");
+
+        heart.className =
+            "fallHeart";
+
+        heart.innerText =
+            hearts[
+                Math.floor(
+                    Math.random()*hearts.length
+                )
+            ];
+
+        heart.style.left =
+            Math.random()*100 + "%";
+
+        heart.style.animationDuration =
+            (5 + Math.random()*6) + "s";
+
+        heart.style.animationDelay =
+            Math.random()*5 + "s";
+
+        heart.style.fontSize =
+            (15 + Math.random()*20) + "px";
+
+        container.appendChild(heart);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
